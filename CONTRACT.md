@@ -380,6 +380,18 @@ Validation order, so that the first failure is deterministic:
 
 Synchronous, deterministic, generates nothing. `listProfiles` returns every profile in *Profiles* order, including unavailable, compatibility and test-only ones. Availability describes this runtime and composition, never caller policy. An unknown identifier or revision is `secret-string.unknown-profile`.
 
+Every profile's `aliases` hold its identifier and its algorithm or format names, and at least:
+
+| Search term | Profiles |
+|---|---|
+| `Diceware` | `passphrase`, `diceware`, `master-password`, `memorable` |
+| `API token` | `api-key`, `random-token` |
+| `SSH` | `ssh-key` |
+| `AES-256` | `aes-256`, `laravel-app-key` |
+| `UUID v7` | `uuid-v7` |
+| `TOTP` | `totp-secret`, `totp-setup` |
+| `dotenv` | `environment-bundle` |
+
 ### `assessProfile`
 
 Synchronous. Runs checks 1–7 and returns the assessment of the request's generation distribution without generating. It refuses no request only because a provider is unavailable. It never analyses a supplied password or secret.
