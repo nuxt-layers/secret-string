@@ -28,7 +28,7 @@
       "purpose": "Source error catalogue shape; the optional screens also use its safe public projection."
     },
     {
-      "capability": "UuidGenerator",
+      "capability": "UUIDGenerator",
       "contractVersion": "1",
       "optional": true,
       "interfaces": ["generate-uuid"],

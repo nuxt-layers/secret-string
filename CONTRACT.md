@@ -136,6 +136,15 @@ export declare function createSecretString(options?: SecretStringOptions): Secre
 
 `createSecretString` never throws. A `uuid` value without a callable `generateUuid` is treated as not supplied.
 
+### UUID Generator binding
+
+The provider is `UUIDGenerator` contract version 1 (`1.0.0-target`), root package `@nuxt-layers/uuid-generator`, as defined by its own contract. It is a conditional dependency of the UUID profiles only. Its published target is enough to implement against and to substitute in isolation; it is not evidence of installed or operational compatibility.
+
+- `uuid-v4` calls the synchronous `generateUuid(4)` and `uuid-v7` calls `generateUuid(7)`.
+- A result is accepted only when `ok === true` and its value has the requested version, variant `2`, canonical lowercase `text` and 16 `bytes` that match it. The `text` is what is returned.
+- No caller labels, options or other context are passed to the provider.
+- A UUID is not a bearer secret. `guid-braced` is formatting only. Validity grants no access and proves neither existence nor time.
+
 ## Client and server functions
 
 The same functions run in a browser and in a trusted server process. There are no HTTP endpoints, events, subscriptions, scheduled handlers or stored data. **Do not wrap generation in a network endpoint that returns secrets to a browser**: it breaks the local-only guarantee. Browser use must generate in the browser.
@@ -725,7 +734,7 @@ These are facts about providers that must be settled before integrated acceptanc
 
 | Provider | Gap |
 |---|---|
-| UUID Generator | Its contract is a proposed target with no package or capability manifest; the capability name `UuidGenerator` is assumed |
+| UUID Generator | Its contract and capability manifest are published as targets only; no package is implemented, released or accepted |
 | UI | Its component library is an unaccepted development increment without a conforming capability manifest; the capability name `ComponentLibrary` is assumed |
 | Theme Manager | Its contract reports that no supported host composition exists yet |
 | Error Normalisation | Its request-record form is not implemented; use the positional form until it is |
@@ -744,6 +753,8 @@ A consumer may write a test-only double of `SecretString` or the components. It 
 - return values of the documented shape and length that are recognisably fixtures (for example repeated `A`, or `test_` recipes), and never claim real assessment of a case it does not model;
 - return `secret-string.internal` rather than success for an unmodelled request; it may force any code to test a failure path;
 - live only in test or development code, never in a production build. It is not a second contract.
+
+A test-only substitute for `UuidProvider` follows the same rules and reproduces both the successful and the failed typed results of `generateUuid`.
 
 ### Conformance vectors
 
