@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1",
+  "name": "@nuxt-layers/secret-string",
+  "version": "0.0.0",
+  "classification": "technical",
+  "status": "target-contract",
+  "provides": [
+    {
+      "capability": "SecretString",
+      "contractVersion": "1",
+      "interfaces": [
+        "generation-catalogue",
+        "generation-assessment",
+        "generate-secret-material",
+        "format-generated-material",
+        "secret-string-errors",
+        "secret-string-presentation",
+        "help-resources",
+        "internationalisation-resources"
+      ]
+    }
+  ],
+  "requires": [
+    {
+      "capability": "ErrorNormalisation",
+      "contractVersion": "1",
+      "optional": false,
+      "purpose": "Source error catalogue shape; the optional screens also use its safe public projection."
+    },
+    {
+      "capability": "UuidGenerator",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": ["generate-uuid"],
+      "purpose": "UUID profiles; unavailable without it."
+    },
+    {
+      "capability": "SemanticPresentationTheme",
+      "contractVersion": "1",
+      "optional": true,
+      "purpose": "Effective theme for the optional screens, which do not enable without it."
+    },
+    {
+      "capability": "ComponentLibrary",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": ["component-library"],
+      "purpose": "Generic components for the standard optional screens."
+    }
+  ],
+  "publicExports": [".", "./presentation", "./nuxt", "./i18n/en-GB.json", "./help/index.json", "./capability"],
+  "ports": [
+    {
+      "port": "UuidProvider",
+      "optional": true,
+      "purpose": "The UUID Generator operation passed to createSecretString."
+    }
+  ]
+}
